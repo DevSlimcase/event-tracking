@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2c5a45">
+<title>Lịch trình Đà Lạt 2026</title>
+<meta name="claude:search" content="A mobile-first live itinerary app for a four-day team retreat to Đà Lạt, 17–20 December 2026. A Now screen shows the current activity, a countdown and what comes next; a Schedule screen has day tabs with a timeline; a Places screen lists Google Maps directions. Works without a connection once opened. Bottom tab bar, illustrated highland dawn of tea hills, clouds and pines; also called a travel roadmap, trip schedule or event timeline.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Đà Lạt 2026">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5f0,#0c1814);--ink:light-dark(#14231d,#eaf1ec);--mute:light-dark(#5b6a63,#9fb2a8);
+--pine:light-dark(#2c5a45,#7fc4a0);--acc:light-dark(#e2552c,#ff8a5c);--line:light-dark(#e2e5de,#22352d);
+--card:light-dark(#ffffff,#13231d);--soft:light-dark(#edf1eb,#1a2d26);--out:light-dark(#dfe6df,#060d0b);
+--sky1:light-dark(#9cc8e8,#141b3a);--sky2:light-dark(#ffd9b8,#d9775a);--sun:light-dark(#fff1d6,#ffc98f);
+--h1:light-dark(#b9cfd6,#3b4463);--h2:light-dark(#86ab9c,#26384a);--h3:light-dark(#4f8a5e,#1a3a2f);--h4:light-dark(#3a7350,#14302a);
+--cloud:light-dark(#ffffff,#c9b7c9);--tree:light-dark(#1f4734,#0d231b);--tree2:light-dark(#2f6448,#173a2c);--turb:light-dark(#f4f6f8,#cfd3e0);
+--sky-ink:light-dark(#14231d,#ffffff);--on-pine:light-dark(#ffffff,#0c1814);
+--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--out);scroll-padding-top:120px}
+body{margin:0 auto;max-width:520px;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:calc(76px + var(--sb))}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* app bar */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(8px + var(--st)) 16px 8px;background:var(--bg);border-bottom:1px solid var(--line);min-height:56px}
+.top b{flex:1;font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clk{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.off{padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--mute);font-size:13px;font-weight:600;white-space:nowrap}
+.pv{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;background:var(--acc);color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+
+/* scene band */
+.scene{position:relative;height:300px;overflow:hidden;background:var(--sky1)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene .t{position:relative;padding:18px 16px 0}
+.kick{margin:0;font-size:14px;font-weight:600;color:var(--sky-ink)}
+h1{margin:2px 0 0;font-size:clamp(30px,8.6vw,40px);line-height:1.05;font-weight:800;color:var(--sky-ink);letter-spacing:-.01em}
+.meta{margin:6px 0 0;font-size:14px;font-weight:500;color:var(--sky-ink)}
+
+.pad{padding:0 16px}
+.card{background:var(--card);border-radius:20px;padding:18px;box-shadow:0 14px 40px -22px rgba(0,0,0,.5)}
+.now{position:relative;margin:-76px 16px 0}
+.lab{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700;background:var(--soft);color:var(--mute)}
+.lab.live{background:var(--acc);color:#fff}
+.cd{margin:10px 0 0;font-size:44px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;color:var(--acc);letter-spacing:-.02em}
+.cdl{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.ttl{margin:14px 0 0;font-size:18px;line-height:1.35;font-weight:600}
+.plc{display:flex;gap:6px;margin:6px 0 0;font-size:15px;color:var(--mute)}
+.plc svg{flex:none;margin-top:3px}
+.pbar{height:6px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:14px}
+.pbar i{display:block;height:100%;width:0;background:var(--acc);border-radius:9px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.acts>*{flex:1 1 auto}
+.acts a,.acts button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:6px 12px;border-radius:14px;background:var(--soft);font-size:15px;font-weight:600;line-height:1.25;text-decoration:none;text-align:center}
+.acts .pri{background:var(--pine);color:var(--on-pine);flex-basis:100%}
+.acts svg{flex:none}
+
+h2{margin:28px 0 10px;font-size:20px;line-height:1.2}
+.up{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.up li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:14px;border-radius:16px;background:var(--card)}
+.up b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.up span{display:block;font-size:13px;color:var(--mute)}
+.up p{margin:0;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.up small{display:block;margin-top:2px;font-size:13px;color:var(--acc);font-weight:600}
+.trip{margin-top:20px;padding:16px;border-radius:16px;background:var(--pine);color:var(--on-pine)}
+.trip .h{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:600}
+.trk{position:relative;height:10px;border-radius:9px;background:color-mix(in srgb,var(--on-pine) 28%,transparent);margin-top:10px}
+.trk i{position:absolute;inset:0 auto 0 0;background:currentColor;border-radius:9px}
+.trip small{display:flex;justify-content:space-between;margin-top:6px;font-size:13px;opacity:.85}
+.ghost{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:12px;border-radius:14px;border:1px dashed var(--mute);font-size:15px;font-weight:600;color:var(--mute)}
+
+/* schedule */
+.tabs{position:sticky;top:calc(56px + var(--st));z-index:10;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs button{min-height:56px;border-radius:14px;padding:6px 4px;background:var(--soft);text-align:center}
+.tabs b{display:block;font-size:16px;line-height:1.2}
+.tabs span{display:block;font-size:13px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tabs button[aria-selected=true] span{color:inherit;opacity:.8}
+.tabs i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-left:4px;vertical-align:2px}
+.dh{padding:18px 16px 6px}
+.dh h3{margin:0;font-size:22px;line-height:1.2}
+.dh p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+ol.tl{list-style:none;margin:0;padding:8px 16px}
+.ev{display:grid;grid-template-columns:52px 18px minmax(0,1fr);gap:0 10px;position:relative}
+.ev::before{content:"";position:absolute;left:calc(52px + 10px + 8px);top:0;bottom:0;width:2px;background:var(--line)}
+.ev:first-child::before{top:16px}.ev:last-child::before{bottom:auto;height:16px}
+.ev .tm{text-align:right;padding-top:12px;font-variant-numeric:tabular-nums}
+.ev .tm b{display:block;font-size:16px}
+.ev .tm span{display:block;font-size:13px;color:var(--mute);line-height:1.25}
+.ev .d{position:relative;z-index:1;width:18px;height:18px;margin-top:15px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+.ev .bd{margin:4px 0 10px;padding:10px 12px 12px;border-radius:16px;background:var(--card)}
+.ev .ct{margin:0;font-size:16px}
+.ev .nt{margin:6px 0 0;font-size:14px;font-style:italic;color:var(--mute)}
+.st{display:inline-block;margin-bottom:6px;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:99px;background:var(--soft);text-decoration:none;font-size:14px;font-weight:600}
+.chips svg,.row svg{flex:none;color:var(--pine)}
+.ev.past .ct,.ev.past .tm b{color:var(--mute)}
+.ev.past .d{background:var(--line)}
+.ev.past .bd{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.ev.past .st{background:var(--soft);color:var(--mute)}
+.ev.cur .d{border-color:var(--acc);background:var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 25%,transparent)}
+.ev.cur .bd{box-shadow:0 0 0 2px var(--acc)}
+.ev.cur .st{background:var(--acc);color:#fff}
+.ev.nxt .d{border-color:var(--acc)}
+.ev.nxt .st{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}
+.ev .pbar{display:none;margin-top:10px}.ev.cur .pbar{display:block}
+
+/* places */
+.list{list-style:none;margin:0;padding:0;border-radius:16px;background:var(--card);overflow:hidden}
+.list li+li{border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;text-decoration:none}
+.row div{flex:1}
+.row b{display:block;font-size:16px;font-weight:600}
+.row span{display:block;font-size:13px;color:var(--mute)}
+.row .go{color:var(--mute)}
+.hint{margin:8px 0 0;font-size:13px;color:var(--mute)}
+
+/* bottom bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);padding:6px 8px calc(6px + var(--sb));background:var(--card);border-top:1px solid var(--line)}
+.bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border-radius:14px;text-decoration:none;font-size:13px;font-weight:600;color:var(--mute)}
+.bar a[aria-current=page]{color:var(--acc)}
+.bar a[aria-current=page] svg{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.bar svg{width:56px;height:30px;padding:4px 16px;border-radius:99px}
+
+/* sheet */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.4)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:520px;margin:0 auto;padding:10px 16px calc(18px + var(--sb));background:var(--card);border-radius:22px 22px 0 0}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.sheet h3{margin:0;font-size:19px}
+.sheet p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.sheet output{display:block;margin-top:14px;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:6px 0 0}
+.qk{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.qk button{min-height:40px;padding:0 12px;border-radius:99px;background:var(--soft);font-size:14px;font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(90px + var(--sb));z-index:50;transform:translateX(-50%);padding:10px 16px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;white-space:nowrap}
+footer{display:block;padding:24px 16px 8px;font-size:13px;color:var(--mute)}
+.rot{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.rot{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <b id="appt">Đà Lạt 2026</b>
+  <button class="pv" id="pvchip" type="button" hidden>Xem trước <span id="pvt"></span> · Tắt</button>
+  <span class="off" id="off" hidden>Ngoại tuyến</span>
+  <span class="clk" id="clk">--:--</span>
+</div>
+
+<main>
+<section id="v-now">
+  <div class="scene">
+    <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+        <radialGradient id="sun"><stop offset="0" stop-color="var(--sun)"/><stop offset=".55" stop-color="var(--sun)" stop-opacity=".9"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></radialGradient>
+        <clipPath id="tc"><path d="M0 380 C120 340 260 346 380 366 S520 384 600 360 V460 H0Z"/></clipPath>
+        <g id="pine"><path d="M0 0 L-16 30 H-7 L-21 56 H-9 L-26 86 H26 L9 56 H21 L7 30 H16 Z" fill="var(--tree)"/><path d="M0 0 L16 30 H7 L21 56 H9 L26 86 H0 Z" fill="var(--tree2)"/><rect x="-3" y="86" width="6" height="12" fill="var(--tree)"/></g>
+        <g id="turb"><path d="M-2 0 L-4 120 H4 L2 0Z" fill="var(--turb)"/><g class="rot"><path d="M0 0 L-3 -46 Q0 -52 3 -46Z" fill="var(--turb)"/><path d="M0 0 L-3 -46 Q0 -52 3 -46Z" fill="var(--turb)" transform="rotate(120)"/><path d="M0 0 L-3 -46 Q0 -52 3 -46Z" fill="var(--turb)" transform="rotate(240)"/></g><circle r="4" fill="var(--turb)"/></g>
+      </defs>
+      <rect width="600" height="460" fill="url(#sky)"/>
+      <g transform="translate(0 38)">
+      <circle cx="440" cy="250" r="100" fill="url(#sun)"/>
+      <circle cx="440" cy="250" r="34" fill="var(--sun)"/>
+      <path d="M0 280 C90 246 180 258 260 236 S420 214 500 240 S570 228 600 236 V460 H0Z" fill="var(--h1)"/>
+      <g transform="translate(520 210) scale(.62)"><use href="#turb"/></g>
+      <g transform="translate(566 222) scale(.48)"><use href="#turb"/></g>
+      <path d="M0 300 C40 284 80 294 120 286 C170 274 210 292 260 284 C310 274 350 294 400 288 C450 280 500 296 550 290 C575 286 590 290 600 289 V350 H0Z" fill="var(--cloud)" opacity=".92"/>
+      <path d="M0 336 C100 304 190 318 300 298 S500 312 600 296 V460 H0Z" fill="var(--h2)"/>
+      <g transform="translate(44 262) scale(.8)"><use href="#pine"/></g>
+      <g transform="translate(84 276) scale(.6)"><use href="#pine"/></g>
+      <g transform="translate(16 284) scale(.5)"><use href="#pine"/></g>
+      <path d="M0 380 C120 340 260 346 380 366 S520 384 600 360 V460 H0Z" fill="var(--h3)"/>
+      <g clip-path="url(#tc)" fill="none" stroke="var(--h4)" stroke-width="7" stroke-linecap="round">
+        <path d="M-10 384 C120 348 260 354 380 374 S520 392 610 368"/><path d="M-10 404 C120 368 260 374 380 394 S520 412 610 388"/><path d="M-10 424 C120 388 260 394 380 414 S520 432 610 408"/><path d="M-10 444 C120 408 260 414 380 434 S520 452 610 428"/>
+      </g>
+      <g transform="translate(570 318) scale(.9)"><use href="#pine"/></g>
+      <rect y="460" width="600" height="80" fill="var(--h3)"/>
+      </g>
+    </svg>
+    <div class="t">
+      <p class="kick">Slimcase Team Retreat 2026</p>
+      <h1>Đà Lạt, here we come!</h1>
+      <p class="meta">17–20/12 · 3 ngày 3 đêm · lịch trình dự kiến</p>
+    </div>
+  </div>
+
+  <div class="card now" aria-live="polite">
+    <span class="lab" id="lab">…</span>
+    <p class="cd" id="cd">--:--</p>
+    <p class="cdl" id="cdl"></p>
+    <p class="ttl" id="ttl"></p>
+    <p class="plc" id="plc" hidden></p>
+    <div class="pbar" id="evbar" hidden><i id="evfill"></i></div>
+    <div class="acts" id="acts"></div>
+  </div>
+
+  <div class="pad">
+    <h2 id="uph">Sắp tới</h2>
+    <ol class="up" id="up"></ol>
+    <div class="trip" aria-label="Tiến độ chuyến đi">
+      <div class="h"><span id="tl"></span><span id="tr"></span></div>
+      <div class="trk"><i id="tfill"></i></div>
+      <small><span>17/12</span><span>18</span><span>19</span><span>20/12</span></small>
+    </div>
+    <button class="ghost" id="simbtn" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      Xem trước một thời điểm khác
+    </button>
+  </div>
+</section>
+
+<section id="v-plan" hidden>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="plan"></div>
+</section>
+
+<section id="v-places" hidden>
+  <div class="pad">
+    <h2>Chỉ đường</h2>
+    <ul class="list" id="maps"></ul>
+    <p class="hint">Mở bằng Google Maps, cần có mạng. Mẹo: tải trước bản đồ ngoại tuyến khu vực Đà Lạt trong ứng dụng Google Maps để vẫn chỉ đường được khi mất sóng.</p>
+  </div>
+</section>
+
+<footer>Theo bảng “Timeline - 3N2Đ - ĐÀ LẠT (Dự kiến)”. Giờ Việt Nam (GMT+7). Lịch trình nằm sẵn trong trang và vẫn chạy khi mất mạng.</footer>
+</main>
+
+<nav class="bar" aria-label="Điều hướng">
+  <a href="#bay-gio" id="n-now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Bây giờ</a>
+  <a href="#lich-trinh" id="n-plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Lịch trình</a>
+  <a href="#dia-diem" id="n-places"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6 7-11.5a7 7 0 0 0-14 0C5 15 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Địa điểm</a>
+</nav>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-h" hidden>
+  <div class="grab"></div>
+  <h3 id="sh-h">Xem trước một thời điểm</h3>
+  <p>Kéo để xem đoàn đang ở đâu vào lúc đó.</p>
+  <output id="simv" for="slider">--</output>
+  <input type="range" id="slider" min="0" max="100" step="1" value="0" aria-label="Chọn thời điểm">
+  <div class="qk" id="qk"></div>
+  <div class="acts"><button type="button" id="sh-live">Về giờ thực</button><button type="button" class="pri" id="sh-ok" style="flex-basis:auto">Xong</button></div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const DAYS = [
+  {d:'2026-12-17', t:'Khởi hành từ TPHCM', ev:[
+    {s:'22:00', c:'Xe và Hướng Dẫn Viên Saigon Star Travel đón quý khách tại điểm hẹn, điểm danh đoàn và khởi hành tour Đà Lạt 3 ngày 3 đêm.', p:'Điểm đón: 8-10 Tạ Hiện, Phường Cát Lái, TPHCM', l:[['Điểm đón','https://www.google.com/maps/search/?api=1&query=8-10+T%E1%BA%A1+Hi%E1%BB%87n%2C+C%C3%A1t+L%C3%A1i%2C+TP+H%E1%BB%93+Ch%C3%AD+Minh']]},
+    {s:'22:30', c:'Quý khách nghỉ đêm trên xe giường nằm.'}
+  ]},
+  {d:'2026-12-18', t:'Săn mây Cầu Đất, Lạc Hư Cổ Trấn, BBQ', ev:[
+    {s:'05:00', c:'Đoàn đến Cầu Đất Panorama để đón bình minh lên, ngắm và chụp hình với những đám mây trắng bồng bềnh.', p:'Đồi Chè Cầu Đất - thiên đường săn mây', l:[['Thiên đường săn mây','https://maps.app.goo.gl/8H9LgYYrkgVev4z39']]},
+    {s:'06:30', c:'Quý khách dùng điểm tâm sáng tại nhà hàng Panorama.', p:'Panorama'},
+    {s:'07:30', c:'Tiếp tục khám phá những điểm tham quan.', p:'Đồi chè Cầu Đất, Cánh đồng điện gió', l:[['Nhà máy điện gió','https://maps.app.goo.gl/wzgG5NkuqMUPSMfW7']]},
+    {s:'12:00', c:'Dùng bữa trưa tại nhà hàng.', p:'Buffet rau - Léguda Buffet Rau Đà Lạt', l:[['Buffet rau','https://maps.app.goo.gl/CKBsRGx9QkK7U83v5']]},
+    {s:'13:30', c:'Đoàn về homestay nhận phòng nghỉ ngơi.', p:'House Villa (Hẻm Đường Trạng Trình, Phường 9, TP Đà Lạt)', l:[['House Villa','https://www.google.com/maps/place/11%C2%B057\'11.0%22N+108%C2%B027\'22.0%22E/@11.9530411,108.4561234,17z/data=!3m1!4b1!4m4!3m3!8m2!3d11.9530411!4d108.4561234?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D']]},
+    {s:'15:00', c:'Đoàn di chuyển tham quan.', p:'Lạc Hư Cổ Trấn', l:[['Lạc Hư Cổ Trấn','https://maps.app.goo.gl/x31YgfVbzruyZbUu9']]},
+    {s:'18:00', c:'Quý khách dùng bữa tối BBQ nhà hàng.', p:'BBQ tại Thung Lũng Đèn', l:[['BBQ Thung Lũng Đèn','https://maps.app.goo.gl/7w8iTAgTx7Av8Q8G6']]},
+    {s:'19:30', c:'Quý khách về lại Villa và tự do tham quan.'}
+  ]},
+  {d:'2026-12-19', t:'Team building & Gala Dinner', ev:[
+    {s:'07:30', e:'15:00', c:'Quý khách dùng điểm tâm sáng. Tập trung và khởi hành.', p:'Nhà hàng Hương Việt 3'},
+    {s:'07:30', e:'15:00', same:1, c:'Bắt đầu chương trình Team building.', p:'Thung Lũng Vàng', l:[['Thung Lũng Vàng','https://maps.app.goo.gl/SAqxLknWQPUtymNU6']]},
+    {s:'18:00', e:'22:00', c:'Đón quý đoàn tham gia “Chương trình Gala Dinner 2026” tại Villa.', p:'Gala Dinner'}
+  ]},
+  {d:'2026-12-20', t:'Tham quan tự do, Chợ Đà Lạt, về TPHCM', ev:[
+    {s:'07:30', c:'Quý khách dùng điểm tâm sáng.', p:'Bếp Vườn Đà Lạt', n:'Bánh mì xíu mại + sữa đậu'},
+    {s:'08:30', e:'11:00', c:'Tham quan tự do. Nếu không có lịch trình tham quan tự do sẽ di chuyển cùng công ty.', p:'Quán Thác Mây & Chill (tự túc chi phí)'},
+    {s:'11:30', c:'Quý khách làm thủ tục trả phòng.', p:'Villa'},
+    {s:'12:00', c:'Quý khách dùng cơm trưa tại nhà hàng.', p:'Cơm niêu Như Ngọc', l:[['Nhà hàng Như Ngọc','https://maps.app.goo.gl/M8e6RYsQTpcPtPZq6']]},
+    {s:'12:00', e:'13:00', c:'Quý khách tham quan Chợ Đà Lạt - mua sắm đặc sản và tự do tham quan.', p:'Chợ Đà Lạt', n:'Bảng ghi cùng 12:00 với bữa trưa.', l:[['Chợ Đà Lạt','https://maps.app.goo.gl/U6MqbudedKjLuaNZA']]},
+    {s:'15:00', c:'Ghé trạm dừng chân.'},
+    {s:'19:00', e:'20:00', c:'Về đến điểm đón ban đầu, chia tay và hẹn gặp lại Quý khách.', n:'Tùy vào tình hình giao thông thực tế tại điểm đến.'}
+  ]}
+];
+
+const WD = ['CN','T2','T3','T4','T5','T6','T7'];
+const WDL = ['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+const T = (d, hm) => Date.parse(d + 'T' + hm + ':00+07:00');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const sv = (p, w = 18) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${p}</svg>`;
+const ICON = {
+  pin: sv('<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>', 16),
+  map: sv('<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>'),
+  nav: sv('<path d="M3 11 21 3l-8 18-2-8-8-2z"/>'),
+  copy: sv('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/>'),
+  go: sv('<path d="m9 6 6 6-6 6"/>')
+};
+const kind = () => 'map';
+const ext = u => `href="${esc(u)}" target="_blank" rel="noopener"`;
+
+// events with absolute times; end = explicit end, else the next different start
+const EV = [];
+DAYS.forEach((day, di) => day.ev.forEach(e => EV.push({...e, di, day, start: T(day.d, e.s), endX: e.e ? T(day.d, e.e) : null})));
+EV.forEach((e, i) => {
+  if (e.endX) { e.end = e.endX; return; }
+  const nx = EV.slice(i + 1).find(x => x.start > e.start);
+  e.end = nx ? nx.start : e.start + 3600e3;
+});
+const START = EV[0].start, END = EV[EV.length - 1].end;
+DAYS.forEach((d, i) => { const evs = EV.filter(e => e.di === i); d.a = evs[0].start; d.z = Math.max(...evs.map(e => e.end)); });
+
+const tz = {timeZone: 'Asia/Ho_Chi_Minh'};
+const fHM = new Intl.DateTimeFormat('vi-VN', {...tz, hour: '2-digit', minute: '2-digit', hour12: false});
+const fD = new Intl.DateTimeFormat('en-CA', tz);
+const fmtHM = ms => fHM.format(ms);
+const vnDate = ms => fD.format(ms);
+const wdOf = d => new Date(d + 'T12:00:00Z').getUTCDay();
+const dayLbl = d => `${WD[wdOf(d)]} ${d.slice(8)}/12`;
+const dur = ms => {
+  const m = Math.max(0, Math.round(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mm = m % 60;
+  return d ? `${d} ngày ${h} giờ` : h ? `${h} giờ ${mm} phút` : `${mm} phút`;
+};
+const clk = ms => {
+  const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60, p = n => String(n).padStart(2, '0');
+  return h >= 48 ? dur(ms) : `${p(h)}:${p(m)}:${p(ss)}`;
+};
+const chips = e => e.l ? `<div class="chips">${e.l.map(([t, u]) => `<a ${ext(u)}>${ICON[kind(u)]}${esc(t)}</a>`).join('')}</div>` : '';
+
+// ---------- schedule ----------
+$('tabs').innerHTML = DAYS.map((d, i) => `<button type="button" role="tab" id="tab${i}" aria-controls="day${i}" aria-selected="false"><b>${esc(d.d.slice(8))}/12</b><span>${esc(WD[wdOf(d.d)])}<i id="tdot${i}" hidden></i></span></button>`).join('');
+$('plan').innerHTML = DAYS.map((d, i) => `<div role="tabpanel" id="day${i}" aria-labelledby="tab${i}" hidden>
+  <div class="dh"><h3>${esc(d.t)}</h3><p>${esc(WDL[wdOf(d.d)])}, ${esc(d.d.slice(8))}/12 · Ngày ${i + 1} · ${d.ev.length} hoạt động</p></div>
+  <ol class="tl">${EV.map((e, k) => e.di !== i ? '' : `<li class="ev" id="ev${k}">
+    <div class="tm">${e.same ? '<span>cùng khung giờ</span>' : `<b>${esc(e.s)}</b>${e.e ? `<span>→ ${esc(e.e)}</span>` : ''}`}</div>
+    <div class="d"></div>
+    <div class="bd"><span class="st" id="st${k}" hidden></span>
+      <p class="ct">${esc(e.c)}</p>
+      ${e.p ? `<p class="plc">${ICON.pin}<span>${esc(e.p)}</span></p>` : ''}
+      ${e.n ? `<p class="nt">${esc(e.n)}</p>` : ''}
+      ${chips(e)}
+      <div class="pbar"><i id="eb${k}"></i></div>
+    </div></li>`).join('')}</ol></div>`).join('');
+
+let day = -1, dayPicked = false;
+const pickDay = (i, user) => {
+  day = i; if (user) dayPicked = true;
+  DAYS.forEach((_, j) => { $('tab' + j).setAttribute('aria-selected', j === i); $('day' + j).hidden = j !== i; });
+};
+DAYS.forEach((_, i) => $('tab' + i).addEventListener('click', () => { pickDay(i, true); scrollTo(0, 0); }));
+$('tabs').addEventListener('keydown', ev => {
+  const k = {ArrowRight: 1, ArrowLeft: -1}[ev.key]; if (!k) return;
+  const i = (day + k + DAYS.length) % DAYS.length; pickDay(i, true); $('tab' + i).focus();
+});
+
+// ---------- places ----------
+const seen = new Set(), maps = [];
+EV.forEach(e => (e.l || []).forEach(([t, u]) => { if (seen.has(u)) return; seen.add(u); maps.push({t, u, e}); }));
+const rowHTML = ({t, u, e}) => `<li><a class="row" ${ext(u)}>${ICON[kind(u)]}<div><b>${esc(t)}</b><span>${esc(dayLbl(e.day.d))} · ${esc(e.s)}</span></div><span class="go">${ICON.go}</span></a></li>`;
+$('maps').innerHTML = maps.map(rowHTML).join('');
+
+// ---------- preview sheet ----------
+const SMIN = START - 2 * 3600e3, STEP = 15 * 60e3, slider = $('slider');
+slider.max = Math.ceil((END + 3600e3 - SMIN) / STEP);
+let sim = null;
+const QK = [['Lúc khởi hành', START], ['Săn mây 05:00', T('2026-12-18', '05:00')], ['Lạc Hư 15:00', T('2026-12-18', '15:00')], ['Team building', T('2026-12-19', '09:00')], ['Gala 19:00', T('2026-12-19', '19:00')], ['Chợ Đà Lạt', T('2026-12-20', '12:30')]];
+$('qk').innerHTML = QK.map(([t], i) => `<button type="button" data-q="${i}">${esc(t)}</button>`).join('');
+const lbl = ms => `${dayLbl(vnDate(ms))} · ${fmtHM(ms)}`;
+const setSim = ms => { sim = ms; slider.value = Math.round((ms - SMIN) / STEP); tick(); };
+const openSheet = o => {
+  $('sheet').hidden = $('scrim').hidden = !o;
+  if (!o) return;
+  const t = sim ?? Date.now();
+  slider.value = Math.round(Math.min(Math.max(t - SMIN, 0), slider.max * STEP) / STEP);
+  $('simv').textContent = lbl(t);
+  slider.focus();
+};
+slider.addEventListener('input', () => setSim(SMIN + slider.value * STEP));
+$('qk').addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) setSim(QK[b.dataset.q][1]); });
+$('simbtn').addEventListener('click', () => openSheet(true));
+$('sh-ok').addEventListener('click', () => openSheet(false));
+$('scrim').addEventListener('click', () => openSheet(false));
+$('sh-live').addEventListener('click', () => { sim = null; openSheet(false); tick(); });
+$('pvchip').addEventListener('click', () => { sim = null; tick(); });
+addEventListener('keydown', ev => { if (ev.key === 'Escape' && !$('sheet').hidden) openSheet(false); });
+
+// ---------- copy address ----------
+let tt;
+const toast = m => { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 1800); };
+$('acts').addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-copy]'); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copy); toast('Đã sao chép địa chỉ'); } catch { toast('Không sao chép được'); }
+});
+
+// ---------- live tick ----------
+let actKey = null;
+function tick() {
+  const now = sim ?? Date.now();
+  $('clk').textContent = fmtHM(now);
+  $('pvchip').hidden = sim == null; $('clk').hidden = sim != null;
+  $('pvt').textContent = fmtHM(now);
+  if (!$('sheet').hidden) $('simv').textContent = lbl(now);
+
+  const cur = EV.filter(e => e.start <= now && now < e.end);
+  const c = cur[cur.length - 1];
+  const nextE = EV.find(e => e.start > now);
+  let focus = null, lab, cd, cdl, live = false;
+  if (now < START) { focus = EV[0]; lab = 'Chưa khởi hành'; cd = clk(START - now); cdl = `đến giờ khởi hành · ${EV[0].s} tối ${dayLbl(EV[0].day.d)}`; }
+  else if (now >= END) { lab = 'Đã kết thúc'; cd = 'Hẹn gặp lại!'; cdl = 'Chuyến đi Đà Lạt 2026 đã hoàn thành.'; }
+  else if (c) { focus = c; live = true; lab = 'Đang diễn ra'; cd = clk(c.end - now); cdl = nextE ? `còn lại · tiếp theo lúc ${nextE.s}` : 'còn lại'; }
+  else { focus = nextE; lab = 'Nghỉ ngơi'; cd = clk(nextE.start - now); cdl = `đến hoạt động tiếp theo · ${nextE.s} ${dayLbl(nextE.day.d)}`; }
+  $('lab').textContent = lab; $('lab').classList.toggle('live', live);
+  $('cd').textContent = cd; $('cdl').textContent = cdl;
+  const group = live ? cur : focus ? [focus] : [];
+  $('ttl').textContent = group.map(e => e.c).join(' ');
+  const places = group.map(e => e.p).filter(Boolean).join(' · ');
+  $('plc').hidden = !places; $('plc').innerHTML = ICON.pin + `<span>${esc(places)}</span>`;
+  $('evbar').hidden = !c; if (c) $('evfill').style.width = ((now - c.start) / (c.end - c.start) * 100).toFixed(1) + '%';
+
+  const key = group.map(e => e.start + e.c).join('|');
+  if (key !== actKey) {
+    actKey = key;
+    const links = group.flatMap(e => e.l || []);
+    const mapL = links.filter(([, u]) => kind(u) === 'map'), other = links.filter(([, u]) => kind(u) !== 'map');
+    const pick = group.find(e => e.p);
+    $('acts').innerHTML =
+      (mapL[0] ? `<a class="pri" ${ext(mapL[0][1])}>${ICON.nav}Chỉ đường: ${esc(mapL[0][0])}</a>` : '') +
+      mapL.slice(1).map(([t, u]) => `<a ${ext(u)}>${ICON.map}${esc(t)}</a>`).join('') +
+      other.map(([t, u]) => `<a ${ext(u)}>${ICON[kind(u)]}${esc(t)}</a>`).join('') +
+      (focus === EV[0] && pick ? `<button type="button" data-copy="${esc(pick.p.replace(/^Điểm đón:\s*/, ''))}">${ICON.copy}Sao chép địa chỉ</button>` : '');
+    $('acts').hidden = !$('acts').innerHTML;
+  }
+
+  const after = EV.filter(e => e.start > now && !group.includes(e)).slice(0, 3);
+  $('uph').hidden = $('up').hidden = !after.length;
+  const today = vnDate(now);
+  $('up').innerHTML = after.map(e => `<li><div><b>${esc(e.s)}</b><span>${e.day.d === today ? 'Hôm nay' : esc(dayLbl(e.day.d))}</span></div><div><p>${esc(e.c)}</p><small>sau ${esc(dur(e.start - now))}</small></div></li>`).join('');
+
+  const pct = Math.min(100, Math.max(0, (now - START) / (END - START) * 100));
+  $('tfill').style.width = pct.toFixed(2) + '%';
+  $('tl').textContent = now < START ? 'Chưa khởi hành' : now >= END ? 'Hoàn thành' : `Đã đi ${Math.floor(pct)}%`;
+  $('tr').textContent = now < START ? `Tổng ${dur(END - START)}` : now >= END ? `${EV.length}/${EV.length} hoạt động` : `Về TPHCM sau ${dur(END - now)}`;
+
+  const nextStart = nextE ? nextE.start : null;
+  EV.forEach((e, k) => {
+    const st = now >= e.end ? 'past' : now >= e.start ? 'cur' : e.start === nextStart ? 'nxt' : '';
+    $('ev' + k).className = 'ev ' + st;
+    const b = $('st' + k); b.hidden = !st;
+    b.textContent = st === 'past' ? 'Đã xong' : st === 'cur' ? `Đang diễn ra · còn ${dur(e.end - now)}` : st === 'nxt' ? `Tiếp theo · sau ${dur(e.start - now)}` : '';
+    if (st === 'cur') $('eb' + k).style.width = ((now - e.start) / (e.end - e.start) * 100).toFixed(1) + '%';
+  });
+  let active = DAYS.findIndex(d => now < d.z); if (active < 0) active = DAYS.length - 1;
+  DAYS.forEach((d, i) => $('tdot' + i).hidden = !(now >= d.a && now < d.z));
+  if (!dayPicked && day !== active) pickDay(active, false);
+}
+
+// ---------- routing ----------
+const VIEWS = {'bay-gio': 'now', 'lich-trinh': 'plan', 'dia-diem': 'places'};
+const TITLES = {now: 'Đà Lạt 2026', plan: 'Lịch trình', places: 'Địa điểm'};
+function route() {
+  const v = VIEWS[location.hash.slice(1)] || 'now';
+  for (const k of Object.values(VIEWS)) {
+    $('v-' + k).hidden = k !== v;
+    if (k === v) $('n-' + k).setAttribute('aria-current', 'page'); else $('n-' + k).removeAttribute('aria-current');
+  }
+  $('appt').textContent = TITLES[v];
+  scrollTo(0, 0);
+  if (v === 'plan') {
+    tick();
+    const el = document.querySelector(`#day${day} .ev.cur, #day${day} .ev.nxt`);
+    if (el) requestAnimationFrame(() => scrollTo(0, el.getBoundingClientRect().top + scrollY - innerHeight / 3));
+  }
+}
+addEventListener('hashchange', route);
+
+// ---------- offline ----------
+const net = () => { $('off').hidden = navigator.onLine !== false; };
+addEventListener('online', net); addEventListener('offline', net); net();
+// works offline after the first visit where the host allows a service worker (own https site); refused silently elsewhere
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (_) {}
+}
+
+tick();
+route();
+setInterval(() => { if (sim == null) tick(); }, 1000);
+}
+</script>
+</body>
+</html>
